@@ -1,35 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Maine Branch</title>
-    <link rel="stylesheet" href="./style.css">
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
-  </head>
-  <body>
-    <main>
-      <div class="container">
-        <h1>The Barn at Maine Branch</h1> 
-        <center>
-        
-        <img src="images/barn1000.png" width="1000"/>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Barn at Maine Branch. Conscious gatherings and retreats in Midcoast Maine, by invitation.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>The Barn at Maine Branch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="contact.js" defer></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="index.html" aria-label="Maine Branch home">Maine Branch</a>
+    <span class="header-note">By invitation only</span>
+  </header>
 
-        <h2>
-        Movement, yoga, and conscious gathering in Midcoast, Maine 
-        </h2>
+  <main>
+    <div class="landing frame">
+      <div class="landing-copy">
+        <p class="eyebrow">Midcoast Maine</p>
+        <h1>The Barn at<br class="wide-break"> Maine Branch</h1>
+        <p class="landing-subheading">Conscious gatherings and retreats</p>
+        <p class="landing-intro">At the intersection of movement, creative expression, and playful healing.</p>
+      </div>
 
-        <h2>
-        Grand opening January 2027
-        </h2>
-        
-        </center>
-      
+      <div class="landing-visual">
+        <figure class="landing-photo">
+          <img src="images/barn.jpg" alt="An imagined timber barn beside a wooded tidal cove" width="1500" height="1000" fetchpriority="high">
+          <figcaption>Illustrative image</figcaption>
+        </figure>
+        <a class="button" href="invitation.html">Barn Details</a>
+      </div>
+    </div>
 
-
-      </div>  
-    </main>
-	<script src="index.js"></script>
-  </body>
+    <section class="landing-inquiry section frame" aria-labelledby="reach-out-title">
+      <h2 id="reach-out-title">Reach out.</h2>
+      <p>Tell us a little about what you have in mind.</p>
+      <div data-inquiry-form></div>
+      <noscript><p>Email your inquiry to <a href="mailto:thebarn@mainebranch.com">thebarn@mainebranch.com</a>.</p></noscript>
+    </section>
+  </main>
+</body>
 </html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Barn Details | Maine Branch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="crypto.js" defer></script>
+  <script src="retreat-data.js" defer></script>
+  <script src="contact.js" defer></script>
+  <script src="invitation.js" defer></script>
+</head>
+<body>
+  <header class="site-header frame">
+    <a class="wordmark" href="index.html" aria-label="Maine Branch home">Maine Branch</a>
+    <a id="home-link" class="header-note text-link" href="index.html">Back to home</a>
+  </header>
+
+  <main id="gate" class="gate frame">
+    <div class="gate-copy">
+      <p class="eyebrow">The Barn at Maine Branch</p>
+      <h1>By invitation.</h1>
+      <p>Enter the password from your invitation to see the barn, explore the grounds, and learn how we gather here.</p>
+
+      <form id="unlock" hidden>
+        <label for="password">Invitation password</label>
+        <input id="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" aria-describedby="notice" required>
+        <button id="unlock-button" class="button" type="submit">Open Barn Details</button>
+      </form>
+      <p id="notice" class="form-notice" role="status"></p>
+      <noscript><p>Turn on JavaScript to open the invitation page.</p></noscript>
+    </div>
+  </main>
+
+  <main id="retreat" hidden></main>
+</body>
+</html>
