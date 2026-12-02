@@ -32,6 +32,9 @@ img { display: block; width: 100%; height: auto; }
   outline-offset: 5px;
 }
 
+/* The invitation script focuses this non-tabbable heading on unlock. */
+#retreat h1[tabindex="-1"]:focus-visible { outline: none; }
+
 .frame {
   width: min(100% - var(--gutter) * 2, 88rem);
   margin-inline: auto;
@@ -130,12 +133,7 @@ h1, h2, h3 {
   color: var(--muted);
 }
 
-.landing-visual {
-  display: grid;
-  gap: 1rem;
-}
-
-.landing-visual .button { justify-self: center; }
+.landing-copy .button { margin-top: 1.15rem; }
 
 .landing-photo img {
   aspect-ratio: 1.27;
@@ -150,8 +148,6 @@ figcaption {
   color: var(--muted);
   font-size: .8125rem;
 }
-
-.landing-photo figcaption { text-align: right; }
 
 .landing-inquiry {
   max-width: 42rem;

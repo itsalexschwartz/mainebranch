@@ -20,6 +20,9 @@ function clearRetreat() {
 function openRetreat(content) {
   const template = document.createElement("template");
   template.innerHTML = content.html;
+  for (const caption of template.content.querySelectorAll("figcaption")) {
+    if (caption.textContent.trim().toLowerCase() === "illustrative image") caption.remove();
+  }
   for (const photo of template.content.querySelectorAll("img")) {
     const image = content.images[photo.getAttribute("src")];
     if (!image) throw new Error("Missing invitation photo.");
