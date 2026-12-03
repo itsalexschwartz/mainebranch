@@ -17,10 +17,13 @@ const retreatCrypto = (() => {
     return Uint8Array.from(atob(value), character => character.charCodeAt(0));
   }
 
-  async function deriveKey(password, salt, usage) {
-    const material = await crypto.subtle.importKey(
+  function importPassword(password) {
+    return crypto.subtle.importKey(
       "raw", encoder.encode(password), "PBKDF2", false, ["deriveKey"]
     );
+  }
+
+  function deriveKey(material, salt, usage) {
     return crypto.subtle.deriveKey(
       { name: "PBKDF2", hash: "SHA-256", salt, iterations: rounds },
       material, { name: "AES-GCM", length: 256 }, false, [usage]
@@ -30,7 +33,8 @@ const retreatCrypto = (() => {
   async function seal(content, password) {
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const iv = crypto.getRandomValues(new Uint8Array(12));
-    const key = await deriveKey(password, salt, "encrypt");
+    const material = await importPassword(password);
+    const key = await deriveKey(material, salt, "encrypt");
     const data = await crypto.subtle.encrypt(
       { name: "AES-GCM", iv }, key, encoder.encode(JSON.stringify(content))
     );
@@ -42,16 +46,20 @@ const retreatCrypto = (() => {
     };
   }
 
-  async function unseal(bundle, password) {
+  async function unsealWithKey(bundle, material) {
     if (bundle.version !== 1) throw new Error("Unsupported invitation file.");
     const salt = decodeBase64(bundle.salt);
     const iv = decodeBase64(bundle.iv);
-    const key = await deriveKey(password, salt, "decrypt");
+    const key = await deriveKey(material, salt, "decrypt");
     const plain = await crypto.subtle.decrypt(
       { name: "AES-GCM", iv }, key, decodeBase64(bundle.data)
     );
     return JSON.parse(decoder.decode(plain));
   }
 
-  return { seal, unseal, encodeBase64, decodeBase64 };
+  async function unseal(bundle, password) {
+    return unsealWithKey(bundle, await importPassword(password));
+  }
+
+  return { seal, unseal, importPassword, unsealWithKey, encodeBase64, decodeBase64 };
 })();

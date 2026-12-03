@@ -11,6 +11,34 @@ const photoURLs = [];
 let unlocking = false;
 let attempt = 0;
 
+function rememberedKey(key) {
+  return new Promise((resolve, reject) => {
+    const opening = indexedDB.open("maine-branch-invitation", 1);
+    opening.onupgradeneeded = () => opening.result.createObjectStore("keys");
+    opening.onerror = () => reject(opening.error);
+    opening.onblocked = () => reject(new Error("Invitation storage is unavailable."));
+    opening.onsuccess = () => {
+      const database = opening.result;
+      try {
+        const transaction = database.transaction("keys", key ? "readwrite" : "readonly");
+        const store = transaction.objectStore("keys");
+        const request = key ? store.put(key, "invitation") : store.get("invitation");
+        transaction.oncomplete = () => {
+          database.close();
+          resolve(request.result);
+        };
+        transaction.onabort = () => {
+          database.close();
+          reject(transaction.error);
+        };
+      } catch (error) {
+        database.close();
+        reject(error);
+      }
+    };
+  });
+}
+
 function clearRetreat() {
   retreat.replaceChildren();
   photoURLs.forEach(url => URL.revokeObjectURL(url));
@@ -52,7 +80,20 @@ function closeRetreat() {
   retreat.hidden = true;
   gate.hidden = false;
   homeLink.hidden = false;
-  document.title = "By Invitation | Maine Branch";
+  document.title = "Barn Details | Maine Branch";
+}
+
+async function openRememberedRetreat() {
+  const currentAttempt = attempt;
+  try {
+    const key = await rememberedKey();
+    if (!key || attempt !== currentAttempt) return;
+    const content = await retreatCrypto.unsealWithKey(window.retreatData, key);
+    if (attempt === currentAttempt) openRetreat(content);
+  } catch {
+    // The password form stays available if storage fails or the password changes.
+    if (attempt === currentAttempt) clearRetreat();
+  }
 }
 
 if (!globalThis.crypto?.subtle) {
@@ -70,10 +111,12 @@ if (!globalThis.crypto?.subtle) {
     notice.textContent = "";
 
     try {
-      const content = await retreatCrypto.unseal(window.retreatData, input.value);
+      const key = await retreatCrypto.importPassword(input.value);
+      const content = await retreatCrypto.unsealWithKey(window.retreatData, key);
       if (attempt !== currentAttempt) return;
       openRetreat(content);
       input.value = "";
+      rememberedKey(key).catch(() => {});
     } catch (error) {
       if (attempt !== currentAttempt) return;
       clearRetreat();
@@ -91,4 +134,8 @@ if (!globalThis.crypto?.subtle) {
   });
 
   window.addEventListener("pagehide", closeRetreat);
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) openRememberedRetreat();
+  });
+  openRememberedRetreat();
 }
