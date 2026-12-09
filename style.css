@@ -303,7 +303,21 @@ h3 {
   margin-top: 1.7rem;
 }
 
-.room-details div { padding-top: 1rem; border-top: 1px solid var(--line); }
+.room-details > div {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.room-details > div > p { margin-bottom: 1rem; }
+
+.room-detail-photo {
+  margin-top: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+}
 
 .invite-footer {
   background: var(--sage);
