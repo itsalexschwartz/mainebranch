@@ -35,7 +35,7 @@ img { display: block; width: 100%; height: auto; }
 /* The invitation script focuses this non-tabbable heading on unlock. */
 #retreat h1[tabindex="-1"]:focus-visible { outline: none; }
 
-.frame {
+.frame, .invite-footer-layout {
   width: min(100% - var(--gutter) * 2, 88rem);
   margin-inline: auto;
 }
@@ -147,6 +147,19 @@ figcaption {
   margin-top: .5rem;
   color: var(--muted);
   font-size: .8125rem;
+}
+
+.credited-photo { position: relative; }
+
+.credited-photo > figcaption {
+  position: absolute;
+  inset: auto .5rem .4rem;
+  margin: 0;
+  color: rgb(255 255 255 / 68%);
+  font-size: .6875rem;
+  line-height: 1.2;
+  text-align: right;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 75%);
 }
 
 .landing-inquiry {
@@ -308,6 +321,8 @@ h3 {
   margin-top: 1.35rem;
 }
 
+.room-details + .room-details { margin-top: clamp(2.15rem, 4.4vw, 3.5rem); }
+
 .room-details > div {
   display: flex;
   flex-direction: column;
@@ -316,6 +331,7 @@ h3 {
 }
 
 .room-details > div > p { margin-bottom: 1rem; }
+.room-details > div > .credited-photo { margin-top: auto; }
 
 .room-detail-photo {
   margin-top: auto;
@@ -331,13 +347,28 @@ h3 {
 
 .invite-footer .frame > :is(h2, p) { max-width: 55ch; }
 
+.invite-footer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+
+.invite-footer-layout > .frame { width: 100%; }
+
+.invite-footer-photo img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
 @media (max-width: 54rem) {
   .landing { grid-template-columns: 1fr; align-content: start; }
   .landing-copy { padding-bottom: 0; }
   .landing h1 { max-width: 14ch; font-size: clamp(3.25rem, 9vw, 5.5rem); }
   .wide-break { display: none; }
   .landing-photo img { aspect-ratio: 1.48; }
-  .pillars, .spread, .spread--reverse { grid-template-columns: 1fr; }
+  .pillars, .spread, .spread--reverse, .invite-footer-layout { grid-template-columns: 1fr; }
   .spread--reverse figure, .spread--reverse .spread-copy { grid-column: auto; grid-row: auto; }
 }
 
